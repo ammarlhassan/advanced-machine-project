@@ -1,0 +1,26 @@
+[
+  {
+    "algorithm": "value_iteration",
+    "mean_reward": 9.86,
+    "success_rate": 1.0,
+    "mean_length": 14.0
+  },
+  {
+    "algorithm": "q_learning",
+    "mean_reward": 9.86,
+    "success_rate": 1.0,
+    "mean_length": 14.0
+  },
+  {
+    "algorithm": "actor_critic",
+    "mean_reward": -2.000000000000001,
+    "success_rate": 0.0,
+    "mean_length": 200.0
+  },
+  {
+    "algorithm": "ppo",
+    "mean_reward": 9.86,
+    "success_rate": 1.0,
+    "mean_length": 14.0
+  }
+]

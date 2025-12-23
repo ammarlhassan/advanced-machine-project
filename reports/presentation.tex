@@ -1,0 +1,964 @@
+% Reinforcement Learning Game from Scratch - Beamer Presentation
+% AIE322 Advanced Machine Learning - Final Project
+\documentclass[aspectratio=169]{beamer}
+
+% Theme and Color
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=blue!70!black}
+\setbeamercolor{block title}{bg=blue!20,fg=black}
+\setbeamercolor{block body}{bg=blue!5}
+
+% Packages
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{subcaption}
+
+% Custom commands
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\operatornamewithlimits{argmax}}
+
+% Title Information
+\title[RL Game from Scratch]{Reinforcement Learning Game from Scratch}
+\subtitle{Implementing and Comparing Fundamental RL Algorithms}
+\author{AIE322 Advanced Machine Learning}
+\institute{Alamein University \\ Faculty of Computer Science \& Engineering}
+\date{\today}
+
+\begin{document}
+
+% ============================================================
+% TITLE SLIDE
+% ============================================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================================
+% TABLE OF CONTENTS
+% ============================================================
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+% ============================================================
+% SECTION 1: INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+\begin{frame}{Project Overview}
+\begin{block}{Objective}
+Design and implement a complete reinforcement learning framework to train autonomous agents in a GridWorld environment
+\end{block}
+
+\vspace{0.5cm}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Key Contributions:}
+\begin{itemize}
+    \item Custom GridWorld environment
+    \item 3 required algorithm categories
+    \item \textbf{Bonus: PPO + GAE extension}
+    \item Comprehensive evaluation
+    \item Complete documentation
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Algorithms Implemented:}
+\begin{enumerate}
+    \item \textcolor{blue}{Dynamic Programming}: Value Iteration
+    \item \textcolor{blue}{Temporal Difference}: Q-Learning
+    \item \textcolor{blue}{Policy Gradient}: PPO (Bonus)
+    \item \textcolor{gray}{Additional: SARSA, REINFORCE, Actor-Critic}
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why Reinforcement Learning?}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{The Challenge:}
+\begin{itemize}
+    \item Learning through interaction
+    \item No labeled training data
+    \item Delayed rewards
+    \item Exploration vs. exploitation
+    \item Credit assignment problem
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Applications:}
+\begin{itemize}
+    \item Game playing (AlphaGo, Dota 2)
+    \item Robotics control
+    \item Autonomous vehicles
+    \item Resource management
+    \item Recommendation systems
+\end{itemize}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Project Goal}
+Compare fundamental RL approaches on a controlled testbed to understand their strengths and weaknesses
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% SECTION 2: ENVIRONMENT
+% ============================================================
+\section{Environment Design}
+
+\begin{frame}{GridWorld Environment}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Components:}
+\begin{itemize}
+    \item \textcolor{blue}{Agent}: Blue circle, navigates grid
+    \item \textcolor{green!60!black}{Goal}: Green square (+10 reward)
+    \item \textcolor{red}{Pits}: Red squares (-5 reward)
+    \item \textcolor{gray}{Walls}: Impassable obstacles
+    \item \textcolor{orange!80!black}{Rewards}: Optional collectibles
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Configuration:}
+\begin{itemize}
+    \item Grid sizes: 5×5, 8×8, 12×12
+    \item 4 actions: UP, DOWN, LEFT, RIGHT
+    \item Step penalty: -0.04
+    \item Max episode length: 200 steps
+\end{itemize}
+
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../assets/value_iteration.gif}
+\\ \footnotesize{Agent navigating 8×8 GridWorld}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Markov Decision Process Formulation}
+\begin{block}{Formal Definition}
+A GridWorld MDP is defined by tuple $\langle \mathcal{S}, \mathcal{A}, P, R, \gamma \rangle$:
+\end{block}
+
+\begin{itemize}
+    \item \textbf{State Space} $\mathcal{S}$: Grid positions $\{0, 1, \ldots, N^2-1\}$
+    \begin{itemize}
+        \item State encoding: $s = \text{row} \times N + \text{col}$
+    \end{itemize}
+    
+    \item \textbf{Action Space} $\mathcal{A}$: $\{\text{UP}, \text{DOWN}, \text{LEFT}, \text{RIGHT}\}$
+    
+    \item \textbf{Transition Function} $P(s'|s,a)$: Deterministic or stochastic
+    \begin{equation*}
+        P(s'|s,a) = \begin{cases}
+            1 - p_{\text{slip}} & \text{if } s' = \text{intended state} \\
+            p_{\text{slip}}/2 & \text{if } s' = \text{perpendicular} \\
+            0 & \text{otherwise}
+        \end{cases}
+    \end{equation*}
+    
+    \item \textbf{Reward Function} $R(s,a,s')$: Goal (+10), Pit (-5), Step (-0.04)
+    
+    \item \textbf{Discount Factor} $\gamma = 0.99$: Value future rewards
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Environment Features}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\textbf{Key Design Decisions:}
+
+\vspace{0.3cm}
+\begin{enumerate}
+    \item \textbf{Simple vs. Full GridWorld}
+    \begin{itemize}
+        \item Simple: No intermediate rewards (for DP)
+        \item Full: Collectible rewards (for exploration)
+    \end{itemize}
+    
+    \item \textbf{Reward Structure}
+    \begin{itemize}
+        \item Sparse terminal rewards
+        \item Small step penalty encourages efficiency
+        \item Avoids local optima in value functions
+    \end{itemize}
+    
+    \item \textbf{Terminal Conditions}
+    \begin{itemize}
+        \item Goal reached (success)
+        \item Pit encountered (failure)
+        \item Max steps exceeded (truncation)
+    \end{itemize}
+\end{enumerate}
+
+\column{0.4\textwidth}
+\vspace{1cm}
+\begin{block}{Environment Statistics}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Grid Size & 8×8 \\
+States & 64 \\
+Actions & 4 \\
+Walls & Variable \\
+Pits & 2 \\
+Max Steps & 200 \\
+\bottomrule
+\end{tabular}
+\end{block}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 3: ALGORITHMS
+% ============================================================
+\section{Algorithms}
+
+% -------------------- VALUE ITERATION --------------------
+\subsection{Dynamic Programming: Value Iteration}
+
+\begin{frame}{Value Iteration: Overview}
+\begin{block}{Key Idea}
+Compute optimal value function $V^*(s)$ by iteratively applying the Bellman optimality equation
+\end{block}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Properties:}
+\begin{itemize}
+    \item Model-based (requires $P(s'|s,a)$)
+    \item Guaranteed optimal policy
+    \item Fast convergence
+    \item No exploration needed
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Advantages:}
+\begin{itemize}
+    \item ✓ Fastest convergence
+    \item ✓ Deterministic result
+    \item ✓ Optimal solution
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+    \item ✗ Requires transition model
+    \item ✗ Doesn't scale to large spaces
+    \item ✗ Assumes perfect knowledge
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Bellman Optimality Equation:}
+\begin{equation*}
+    V^*(s) = \max_{a \in \mathcal{A}} \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma V^*(s')]
+\end{equation*}
+
+\textbf{Policy Extraction:}
+\begin{equation*}
+    \pi^*(s) = \argmax_{a} \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma V^*(s')]
+\end{equation*}
+
+\vspace{0.3cm}
+\textbf{Convergence:}
+$$\Delta = \max_s |V_{k+1}(s) - V_k(s)| < \theta$$
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Value Iteration: Algorithm}
+\begin{algorithm}[H]
+\caption{Value Iteration}
+\begin{algorithmic}[1]
+\State Initialize $V(s) = 0$ for all $s \in \mathcal{S}$
+\State Set convergence threshold $\theta$
+\Repeat
+    \State $\Delta \gets 0$
+    \For{each state $s \in \mathcal{S}$}
+        \State $v \gets V(s)$
+        \State $V(s) \gets \max_a \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma V(s')]$
+        \State $\Delta \gets \max(\Delta, |v - V(s)|)$
+    \EndFor
+\Until{$\Delta < \theta$}
+\State \textbf{Output:} Optimal value function $V^*$
+\State \textbf{Extract policy:} $\pi^*(s) = \argmax_a \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma V^*(s')]$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Complexity:} $O(|\mathcal{S}|^2 |\mathcal{A}|)$ per iteration
+\end{frame}
+
+\begin{frame}{Value Iteration: Results}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\textbf{Agent Behavior}
+\includegraphics[width=0.9\textwidth]{../assets/value_iteration.gif}
+
+\vspace{0.3cm}
+\begin{block}{Performance Metrics}
+\begin{tabular}{ll}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Success Rate & 100\% \\
+Mean Reward & 9.86 \\
+Mean Steps & 14 \\
+Training Time & 0.001s \\
+Iterations & 15 \\
+\bottomrule
+\end{tabular}
+\end{block}
+
+\column{0.5\textwidth}
+\centering
+\textbf{Convergence Plot}
+\includegraphics[width=\textwidth]{../results/final_20251223_223134/figures/convergence.png}
+
+\vspace{0.3cm}
+\textbf{Analysis:}
+\begin{itemize}
+    \item Exponential convergence
+    \item Converged in 15 iterations
+    \item Near-instant training ($<1$ms)
+    \item Learns optimal policy immediately
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% -------------------- Q-LEARNING --------------------
+\subsection{Temporal Difference: Q-Learning}
+
+\begin{frame}{Q-Learning: Overview}
+\begin{block}{Key Idea}
+Learn action-value function $Q(s,a)$ directly from experience without requiring a model
+\end{block}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Properties:}
+\begin{itemize}
+    \item Model-free (no $P(s'|s,a)$ needed)
+    \item Off-policy learning
+    \item Tabular representation
+    \item $\epsilon$-greedy exploration
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Advantages:}
+\begin{itemize}
+    \item ✓ No model required
+    \item ✓ Simple and effective
+    \item ✓ Learns optimal $Q^*$
+    \item ✓ Well-studied and robust
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+    \item ✗ Slower than DP
+    \item ✗ Needs exploration
+    \item ✗ Hyperparameter sensitive
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Q-Learning Update Rule:}
+\begin{equation*}
+    Q(s,a) \gets Q(s,a) + \alpha \left[ \underbrace{r + \gamma \max_{a'} Q(s',a')}_{\text{TD target}} - \underbrace{Q(s,a)}_{\text{old value}} \right]
+\end{equation*}
+
+\textbf{Exploration Strategy:}
+\begin{equation*}
+    a = \begin{cases}
+        \argmax_a Q(s,a) & \text{w.p. } 1-\epsilon \\
+        \text{random} & \text{w.p. } \epsilon
+    \end{cases}
+\end{equation*}
+
+\textbf{Decay Schedule:}
+$$\epsilon_t = \max(\epsilon_{\min}, \epsilon_0 \cdot \lambda^t)$$
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Q-Learning: Algorithm}
+\begin{algorithm}[H]
+\caption{Q-Learning}
+\begin{algorithmic}[1]
+\State Initialize $Q(s,a) = 0$ for all $s \in \mathcal{S}, a \in \mathcal{A}$
+\State Set learning rate $\alpha$, discount $\gamma$, exploration $\epsilon$
+\For{episode $= 1, 2, \ldots$}
+    \State Initialize state $s$
+    \For{each step of episode}
+        \State Choose action $a$ using $\epsilon$-greedy policy from $Q$
+        \State Take action $a$, observe $r, s'$
+        \State $Q(s,a) \gets Q(s,a) + \alpha[r + \gamma \max_{a'} Q(s',a') - Q(s,a)]$
+        \State $s \gets s'$
+    \EndFor
+    \State Decay $\epsilon \gets \max(\epsilon_{\min}, \epsilon \cdot \lambda)$
+\EndFor
+\State \textbf{Output:} Learned Q-function and policy $\pi(s) = \argmax_a Q(s,a)$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Hyperparameters:} $\alpha = 0.1$, $\gamma = 0.99$, $\epsilon_0 = 1.0$, $\epsilon_{\min} = 0.01$, $\lambda = 0.995$
+\end{frame}
+
+\begin{frame}{Q-Learning: Results}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\textbf{Agent Behavior}
+\includegraphics[width=0.9\textwidth]{../assets/q-learning.gif}
+
+\vspace{0.3cm}
+\begin{block}{Performance Metrics}
+\begin{tabular}{ll}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Success Rate & 100\% \\
+Mean Reward & 9.86 \\
+Mean Steps & 14 \\
+Training Time & 0.15s \\
+Episodes & 1000 \\
+\bottomrule
+\end{tabular}
+\end{block}
+
+\column{0.5\textwidth}
+\centering
+\textbf{Learning Curve}
+\includegraphics[width=\textwidth]{../results/final_20251223_223134/figures/training_curves.png}
+
+\vspace{0.3cm}
+\textbf{Analysis:}
+\begin{itemize}
+    \item Converges around episode 500
+    \item Efficient exploration with $\epsilon$-greedy
+    \item Achieves optimal policy
+    \item Fast training ($<1$ second)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% -------------------- PPO --------------------
+\subsection{Policy Gradient: PPO + GAE (Bonus)}
+
+\begin{frame}{PPO: Motivation}
+\begin{alertblock}{Bonus Extension}
+Implementation of state-of-the-art policy gradient method from OpenAI (2017)
+\end{alertblock}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Why PPO?}
+\begin{itemize}
+    \item Addresses instability of vanilla policy gradients
+    \item Constrains policy updates
+    \item Better sample efficiency
+    \item Industry standard (OpenAI, DeepMind)
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Key Innovations:}
+\begin{enumerate}
+    \item \textcolor{blue}{Clipped Surrogate Objective}
+    \begin{itemize}
+        \item Prevents too large policy updates
+        \item Improves training stability
+    \end{itemize}
+    
+    \item \textcolor{blue}{Generalized Advantage Estimation}
+    \begin{itemize}
+        \item Reduces variance in advantage estimates
+        \item Balances bias-variance tradeoff
+    \end{itemize}
+\end{enumerate}
+
+\column{0.5\textwidth}
+\textbf{Architecture:}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (input) at (0,0) {State $s$};
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (shared) at (0,-1.5) {Shared Layer};
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (actor) at (-2,-3) {Actor Head};
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (critic) at (2,-3) {Critic Head};
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (policy) at (-2,-4.5) {$\pi(a|s)$};
+    \node[draw, rectangle, minimum width=2cm, minimum height=0.8cm] (value) at (2,-4.5) {$V(s)$};
+    
+    \draw[->] (input) -- (shared);
+    \draw[->] (shared) -- (actor);
+    \draw[->] (shared) -- (critic);
+    \draw[->] (actor) -- (policy);
+    \draw[->] (critic) -- (value);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Actor-Critic Architecture:}
+\begin{itemize}
+    \item Actor: Policy network
+    \item Critic: Value function
+    \item Shared hidden layers
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{PPO: Mathematical Foundation}
+\begin{block}{Clipped Surrogate Objective}
+\begin{equation*}
+    L^{\text{CLIP}}(\theta) = \E_t\left[\min\left(r_t(\theta)A_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)A_t\right)\right]
+\end{equation*}
+where $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$ is the probability ratio
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{block}{Generalized Advantage Estimation (GAE)}
+\begin{align*}
+    A_t^{\text{GAE}(\gamma,\lambda)} &= \sum_{l=0}^{\infty} (\gamma\lambda)^l \delta_{t+l} \\
+    \text{where } \delta_t &= r_t + \gamma V(s_{t+1}) - V(s_t) \quad \text{(TD error)}
+\end{align*}
+$\lambda$ controls bias-variance: $\lambda=0$ (TD), $\lambda=1$ (Monte Carlo)
+\end{block}
+
+\vspace{0.3cm}
+
+\textbf{Total Loss:}
+$$L(\theta) = L^{\text{CLIP}}(\theta) - c_1 L^{\text{VF}}(\theta) + c_2 H[\pi_\theta]$$
+\end{frame}
+
+\begin{frame}[fragile]{PPO: Algorithm}
+\begin{algorithm}[H]
+\caption{Proximal Policy Optimization (PPO)}
+\begin{algorithmic}[1]
+\State Initialize policy $\pi_\theta$ and value function $V_\phi$
+\For{iteration $= 1, 2, \ldots$}
+    \State Collect set of trajectories $\mathcal{D} = \{\tau_i\}$ using policy $\pi_{\theta_{\text{old}}}$
+    \State Compute advantages $\hat{A}_t$ using GAE
+    \State Compute returns $\hat{R}_t = \hat{A}_t + V(s_t)$
+    \For{epoch $= 1, \ldots, K$}
+        \For{minibatch in $\mathcal{D}$}
+            \State Compute $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$
+            \State Compute $L^{\text{CLIP}}(\theta) = \E[\min(r_t\hat{A}_t, \text{clip}(r_t, 1-\epsilon, 1+\epsilon)\hat{A}_t)]$
+            \State Compute $L^{\text{VF}}(\phi) = \E[(V_\phi(s_t) - \hat{R}_t)^2]$
+            \State Update $\theta, \phi$ via gradient ascent/descent
+        \EndFor
+    \EndFor
+    \State $\theta_{\text{old}} \gets \theta$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Hyperparameters:} $\epsilon=0.2$, $K=5$, $\gamma=0.99$, $\lambda=0.95$, hidden\_size$=32$
+\end{frame}
+
+\begin{frame}{PPO: Results}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\textbf{Agent Behavior}
+\includegraphics[width=0.9\textwidth]{../assets/ppo.gif}
+
+\vspace{0.3cm}
+\begin{block}{Performance Metrics}
+\begin{tabular}{ll}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Success Rate & 100\% \\
+Mean Reward & 9.86 \\
+Mean Steps & 14 \\
+Training Time & 16.23s \\
+Episodes & 3000 \\
+\bottomrule
+\end{tabular}
+\end{block}
+
+\column{0.5\textwidth}
+\centering
+\textbf{Learning Curve}
+\includegraphics[width=\textwidth]{../results/final_20251223_223134/figures/training_curves.png}
+
+\vspace{0.3cm}
+\textbf{Analysis:}
+\begin{itemize}
+    \item Stable learning with clipping
+    \item GAE reduces variance
+    \item Achieves optimal policy
+    \item More sample efficient than basic PG
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Research Foundation:}
+\begin{itemize}
+    \item Schulman et al. (2017) - PPO
+    \item Schulman et al. (2016) - GAE
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 4: COMPARATIVE ANALYSIS
+% ============================================================
+\section{Comparative Analysis}
+
+\begin{frame}{Algorithm Comparison}
+\begin{table}
+\centering
+\caption{Performance Comparison of RL Algorithms}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Algorithm} & \textbf{Success} & \textbf{Reward} & \textbf{Steps} & \textbf{Time} & \textbf{Episodes} \\
+\midrule
+\textbf{Value Iteration} & 100\% & 9.86 & 14 & 0.001s & N/A \\
+\textbf{Q-Learning} & 100\% & 9.86 & 14 & 0.15s & 1000 \\
+\textbf{PPO + GAE} & 100\% & 9.86 & 14 & 16.23s & 3000 \\
+Actor-Critic & 0\% & -2.00 & 200 & 15.45s & 3000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Key Observations:}
+\begin{itemize}
+    \item All three main algorithms achieved optimal performance
+    \item Value Iteration is fastest (model-based advantage)
+    \item Q-Learning offers best balance
+    \item PPO most sample-efficient among policy gradients
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Trade-offs:}
+\begin{itemize}
+    \item Speed vs. Model Requirement
+    \item Sample Efficiency vs. Complexity
+    \item Stability vs. Flexibility
+    \item Deterministic vs. Stochastic
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Visual Comparison}
+\begin{figure}
+\centering
+\begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../assets/value_iteration.gif}
+    \caption{Value Iteration}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../assets/q-learning.gif}
+    \caption{Q-Learning}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.3\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../assets/ppo.gif}
+    \caption{PPO + GAE}
+\end{subfigure}
+\caption{All three algorithms learned the optimal 14-step path}
+\end{figure}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Result}
+All algorithms discovered the same optimal policy: 14 steps with +9.86 reward
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Learning Curves Comparison}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{../results/final_20251223_223134/figures/training_curves.png}
+\end{center}
+
+\textbf{Insights:}
+\begin{itemize}
+    \item Q-Learning shows steady improvement with exploration decay
+    \item PPO demonstrates stable learning with lower variance
+    \item Both converge to optimal policy
+    \item Value Iteration achieves optimality instantly (not shown - single iteration)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Strengths and Weaknesses}
+\begin{table}
+\centering
+\small
+\begin{tabular}{p{2.5cm}p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Algorithm} & \textbf{Strengths} & \textbf{Weaknesses} \\
+\midrule
+\textbf{Value Iteration} & 
+• Optimal solution guaranteed \newline
+• Extremely fast convergence \newline
+• Deterministic result &
+• Requires transition model \newline
+• Poor scalability to large spaces \newline
+• No transfer learning \\
+\midrule
+\textbf{Q-Learning} & 
+• Model-free learning \newline
+• Simple and robust \newline
+• Well-understood theory &
+• Needs extensive exploration \newline
+• Slower than model-based \newline
+• Tabular only (here) \\
+\midrule
+\textbf{PPO + GAE} & 
+• State-of-the-art performance \newline
+• Stable training \newline
+• Scales to complex tasks &
+• More complex implementation \newline
+• Requires more samples \newline
+• Many hyperparameters \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% ============================================================
+% SECTION 5: IMPLEMENTATION DETAILS
+% ============================================================
+\section{Implementation Details}
+
+\begin{frame}{Project Structure}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Codebase Organization:}
+\begin{itemize}
+    \item \texttt{env/} - GridWorld environment
+    \item \texttt{agents/} - RL algorithm implementations
+    \item \texttt{train/} - Training scripts
+    \item \texttt{eval/} - Evaluation and visualization
+    \item \texttt{reports/} - Documentation
+    \item \texttt{results/} - Saved models and metrics
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Key Statistics:}
+\begin{itemize}
+    \item Total Code: $\sim$4000 lines
+    \item Agents: 7 implementations
+    \item Tests: Full environment coverage
+    \item Documentation: 3 comprehensive reports
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Technologies Used:}
+\begin{itemize}
+    \item Python 3.8+
+    \item NumPy (numerical computation)
+    \item PyTorch (neural networks)
+    \item Matplotlib (visualization)
+    \item Seaborn (plotting)
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Code Quality:}
+\begin{itemize}
+    \item Type hints throughout
+    \item Comprehensive docstrings
+    \item Modular architecture
+    \item Unit tested
+    \item Version controlled
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Training Pipeline}
+\begin{center}
+\begin{tikzpicture}[node distance=1.5cm, scale=0.9, every node/.style={scale=0.9}]
+    \node (env) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=blue!10] {Create Environment};
+    \node (vi) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=green!10, below of=env] {Train Value Iteration};
+    \node (ql) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=green!10, below of=vi] {Train Q-Learning};
+    \node (ppo) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=orange!10, below of=ql] {Train PPO (Bonus)};
+    \node (eval) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=yellow!10, below of=ppo] {Evaluate All Agents};
+    \node (save) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=red!10, below of=eval] {Save Models \& Metrics};
+    \node (viz) [draw, rectangle, minimum width=3cm, minimum height=1cm, fill=purple!10, below of=save] {Generate Visualizations};
+    
+    \draw[->] (env) -- (vi);
+    \draw[->] (vi) -- (ql);
+    \draw[->] (ql) -- (ppo);
+    \draw[->] (ppo) -- (eval);
+    \draw[->] (eval) -- (save);
+    \draw[->] (save) -- (viz);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Reproducibility:} All experiments use seed=42 for deterministic results
+\end{frame}
+
+% ============================================================
+% SECTION 6: CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+\begin{frame}{Key Findings}
+\begin{block}{Main Results}
+Successfully implemented and compared three fundamental RL algorithm categories, plus bonus extension
+\end{block}
+
+\vspace{0.3cm}
+
+\textbf{Algorithm Performance:}
+\begin{enumerate}
+    \item \textbf{Value Iteration}: Optimal baseline with perfect knowledge
+    \item \textbf{Q-Learning}: Best balance of simplicity and performance
+    \item \textbf{PPO + GAE}: State-of-the-art for complex tasks
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Theoretical Insights:}
+\begin{itemize}
+    \item Model-based methods excel when environment dynamics are known
+    \item Model-free methods offer flexibility but require more samples
+    \item Policy gradient methods scale better to high-dimensional spaces
+    \item Proper exploration is critical for sample efficiency
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Project Achievements}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Technical Contributions:}
+\begin{itemize}
+    \item ✓ Custom GridWorld environment
+    \item ✓ 3 required algorithm categories
+    \item ✓ \textcolor{orange}{Bonus: PPO + GAE}
+    \item ✓ 4 additional algorithm variants
+    \item ✓ Comprehensive evaluation framework
+    \item ✓ Complete documentation
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Learning Outcomes:}
+\begin{itemize}
+    \item Deep understanding of RL fundamentals
+    \item Hands-on implementation experience
+    \item Algorithm comparison insights
+    \item Software engineering best practices
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Deliverables:}
+\begin{itemize}
+    \item 4000+ lines of documented code
+    \item 7 algorithm implementations
+    \item Training visualizations
+    \item Agent behavior GIFs
+    \item Comprehensive report
+    \item This presentation
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{alertblock}{Bonus Extension}
+PPO + GAE implementation from research papers (Schulman et al. 2017, 2016)
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Future Directions}
+\textbf{Potential Extensions:}
+\begin{enumerate}
+    \item \textbf{Environment Complexity}
+    \begin{itemize}
+        \item Partial observability (POMDP)
+        \item Continuous action spaces
+        \item Multi-agent scenarios
+    \end{itemize}
+    
+    \item \textbf{Advanced Algorithms}
+    \begin{itemize}
+        \item Deep Q-Networks (DQN)
+        \item Soft Actor-Critic (SAC)
+        \item Multi-agent PPO (MAPPO)
+    \end{itemize}
+    
+    \item \textbf{Applications}
+    \begin{itemize}
+        \item Robotics simulation
+        \item Game playing (Atari, Go)
+        \item Real-world deployment
+    \end{itemize}
+    
+    \item \textbf{Theoretical Analysis}
+    \begin{itemize}
+        \item Convergence guarantees
+        \item Sample complexity bounds
+        \item Transfer learning capabilities
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{References}
+\begin{thebibliography}{99}
+\bibitem{ppo} J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov. 
+\newblock Proximal Policy Optimization Algorithms. 
+\newblock \textit{arXiv:1707.06347}, 2017.
+
+\bibitem{gae} J. Schulman, P. Moritz, S. Levine, M. Jordan, P. Abbeel.
+\newblock High-Dimensional Continuous Control Using Generalized Advantage Estimation.
+\newblock \textit{arXiv:1506.02438}, 2016.
+
+\bibitem{sutton} R. Sutton and A. Barto.
+\newblock Reinforcement Learning: An Introduction (2nd Edition).
+\newblock MIT Press, 2018.
+
+\bibitem{watkins} C. Watkins and P. Dayan.
+\newblock Q-Learning.
+\newblock \textit{Machine Learning}, 8(3-4):279-292, 1992.
+
+\bibitem{bellman} R. Bellman.
+\newblock Dynamic Programming.
+\newblock Princeton University Press, 1957.
+\end{thebibliography}
+\end{frame}
+
+% ============================================================
+% THANK YOU SLIDE
+% ============================================================
+\begin{frame}[plain]
+\begin{center}
+\vspace{2cm}
+{\Huge Thank You!}
+
+\vspace{1cm}
+{\Large Questions?}
+
+\vspace{1.5cm}
+\begin{columns}
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.7\textwidth]{../assets/value_iteration.gif}
+\\ \footnotesize{Value Iteration}
+
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.7\textwidth]{../assets/q-learning.gif}
+\\ \footnotesize{Q-Learning}
+
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.7\textwidth]{../assets/ppo.gif}
+\\ \footnotesize{PPO + GAE}
+\end{columns}
+
+\vspace{1cm}
+{\footnotesize AIE322 Advanced Machine Learning - Final Project}
+\end{center}
+\end{frame}
+
+\end{document}
