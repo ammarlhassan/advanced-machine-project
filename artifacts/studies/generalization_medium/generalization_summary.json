@@ -1,0 +1,879 @@
+{
+  "evaluations": {
+    "medium_holdout": {
+      "algorithms": {
+        "a2c": {
+          "agent_type": "a2c",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 200.0,
+              "low": 200.0
+            },
+            "mean_length_mean": 200.0,
+            "mean_length_std": 0.0,
+            "mean_reward_ci": {
+              "high": -8.000000000000004,
+              "low": -8.000000000000004
+            },
+            "mean_reward_mean": -8.000000000000004,
+            "mean_reward_std": 0.0,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.0,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.0,
+            "success_rate_std": 0.0,
+            "training_time_ci": {
+              "high": 28.24409008026123,
+              "low": 26.36582326889038
+            },
+            "training_time_mean": 27.34997582435608,
+            "training_time_std": 0.769437771022938
+          },
+          "label": "a2c",
+          "per_seed": [
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 11,
+              "success_rate": 0.0,
+              "training_time": 28.24409008026123
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 26.36582326889038
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 47,
+              "success_rate": 0.0,
+              "training_time": 27.440014123916626
+            }
+          ]
+        },
+        "dqn": {
+          "agent_type": "dqn",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 200.0,
+              "low": 14.0
+            },
+            "mean_length_mean": 138.0,
+            "mean_length_std": 87.68124086713189,
+            "mean_reward_ci": {
+              "high": 10.940000000000003,
+              "low": -8.000000000000004
+            },
+            "mean_reward_mean": -1.1866666666666683,
+            "mean_reward_std": 8.596686700248084,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 1.0,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.3333333333333333,
+            "success_rate_std": 0.4714045207910317,
+            "training_time_ci": {
+              "high": 22.5814950466156,
+              "low": 18.061841011047363
+            },
+            "training_time_mean": 19.898109356562298,
+            "training_time_std": 1.9399353935754955
+          },
+          "label": "dqn",
+          "per_seed": [
+            {
+              "mean_length": 14.0,
+              "mean_reward": 10.940000000000003,
+              "seed": 11,
+              "success_rate": 1.0,
+              "training_time": 22.5814950466156
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -6.500000000000004,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 19.050992012023926
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 47,
+              "success_rate": 0.0,
+              "training_time": 18.061841011047363
+            }
+          ]
+        },
+        "ppo": {
+          "agent_type": "ppo",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 200.0,
+              "low": 14.0
+            },
+            "mean_length_mean": 138.0,
+            "mean_length_std": 87.68124086713189,
+            "mean_reward_ci": {
+              "high": 9.440000000000001,
+              "low": -8.000000000000004
+            },
+            "mean_reward_mean": -2.1866666666666688,
+            "mean_reward_std": 8.221294842595595,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 1.0,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.3333333333333333,
+            "success_rate_std": 0.4714045207910317,
+            "training_time_ci": {
+              "high": 43.5292489528656,
+              "low": 8.6243257522583
+            },
+            "training_time_mean": 30.784818251927693,
+            "training_time_std": 15.728638016014424
+          },
+          "label": "ppo",
+          "per_seed": [
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 11,
+              "success_rate": 0.0,
+              "training_time": 43.5292489528656
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 40.20088005065918
+            },
+            {
+              "mean_length": 14.0,
+              "mean_reward": 9.440000000000001,
+              "seed": 47,
+              "success_rate": 1.0,
+              "training_time": 8.6243257522583
+            }
+          ]
+        },
+        "q_learning": {
+          "agent_type": "q_learning",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 14.0,
+              "low": 14.0
+            },
+            "mean_length_mean": 14.0,
+            "mean_length_std": 0.0,
+            "mean_reward_ci": {
+              "high": 10.940000000000003,
+              "low": 10.940000000000003
+            },
+            "mean_reward_mean": 10.940000000000003,
+            "mean_reward_std": 0.0,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 1.0,
+              "low": 1.0
+            },
+            "success_rate_mean": 1.0,
+            "success_rate_std": 0.0,
+            "training_time_ci": {
+              "high": 0.21211791038513184,
+              "low": 0.15512919425964355
+            },
+            "training_time_mean": 0.1802387237548828,
+            "training_time_std": 0.023752889434088695
+          },
+          "label": "q learning",
+          "per_seed": [
+            {
+              "mean_length": 14.0,
+              "mean_reward": 10.940000000000003,
+              "seed": 11,
+              "success_rate": 1.0,
+              "training_time": 0.17346906661987305
+            },
+            {
+              "mean_length": 14.0,
+              "mean_reward": 10.940000000000003,
+              "seed": 29,
+              "success_rate": 1.0,
+              "training_time": 0.15512919425964355
+            },
+            {
+              "mean_length": 14.0,
+              "mean_reward": 10.940000000000003,
+              "seed": 47,
+              "success_rate": 1.0,
+              "training_time": 0.21211791038513184
+            }
+          ]
+        },
+        "reinforce": {
+          "agent_type": "reinforce",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 200.0,
+              "low": 200.0
+            },
+            "mean_length_mean": 200.0,
+            "mean_length_std": 0.0,
+            "mean_reward_ci": {
+              "high": -8.000000000000004,
+              "low": -8.000000000000004
+            },
+            "mean_reward_mean": -8.000000000000004,
+            "mean_reward_std": 0.0,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.0,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.0,
+            "success_rate_std": 0.0,
+            "training_time_ci": {
+              "high": 37.849891901016235,
+              "low": 33.06511092185974
+            },
+            "training_time_mean": 34.75609596570333,
+            "training_time_std": 2.190805187222749
+          },
+          "label": "reinforce",
+          "per_seed": [
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 11,
+              "success_rate": 0.0,
+              "training_time": 33.06511092185974
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 37.849891901016235
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 47,
+              "success_rate": 0.0,
+              "training_time": 33.35328507423401
+            }
+          ]
+        },
+        "value_iteration": {
+          "agent_type": "value_iteration",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 14.0,
+              "low": 14.0
+            },
+            "mean_length_mean": 14.0,
+            "mean_length_std": 0.0,
+            "mean_reward_ci": {
+              "high": 9.440000000000001,
+              "low": 9.440000000000001
+            },
+            "mean_reward_mean": 9.440000000000001,
+            "mean_reward_std": 0.0,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 1.0,
+              "low": 1.0
+            },
+            "success_rate_mean": 1.0,
+            "success_rate_std": 0.0,
+            "training_time_ci": {
+              "high": 0.0021381378173828125,
+              "low": 0.0018007755279541016
+            },
+            "training_time_mean": 0.0019523302714029949,
+            "training_time_std": 0.00013984102746347895
+          },
+          "label": "value iteration",
+          "per_seed": [
+            {
+              "mean_length": 14.0,
+              "mean_reward": 9.440000000000001,
+              "seed": 11,
+              "success_rate": 1.0,
+              "training_time": 0.0019180774688720703
+            },
+            {
+              "mean_length": 14.0,
+              "mean_reward": 9.440000000000001,
+              "seed": 29,
+              "success_rate": 1.0,
+              "training_time": 0.0018007755279541016
+            },
+            {
+              "mean_length": 14.0,
+              "mean_reward": 9.440000000000001,
+              "seed": 47,
+              "success_rate": 1.0,
+              "training_time": 0.0021381378173828125
+            }
+          ]
+        }
+      },
+      "config_path": "configs/medium_holdout.yaml",
+      "environment": {
+        "goal_pos": [
+          7,
+          7
+        ],
+        "goal_reward": 10.0,
+        "grid_size": [
+          8,
+          8
+        ],
+        "max_steps": 200,
+        "pit_reward": -5.0,
+        "pits": [
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "preset": "medium_holdout",
+        "reward_positions": {
+          "0,6": 1.0,
+          "2,7": 0.5,
+          "5,6": 0.5,
+          "6,2": 0.5
+        },
+        "slip_prob": 0.1,
+        "start_pos": [
+          0,
+          0
+        ],
+        "step_reward": -0.04,
+        "stochastic": false,
+        "walls": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      }
+    },
+    "medium_stochastic": {
+      "algorithms": {
+        "a2c": {
+          "agent_type": "a2c",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 191.0,
+              "low": 98.34999999999998
+            },
+            "mean_length_mean": 159.71,
+            "mean_length_std": 43.390930696018344,
+            "mean_reward_ci": {
+              "high": -6.2862000000000045,
+              "low": -8.134000000000004
+            },
+            "mean_reward_mean": -7.441733333333338,
+            "mean_reward_std": 0.8224164449285342,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.05000000000000001,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.016666666666666666,
+            "success_rate_std": 0.023570226039551587,
+            "training_time_ci": {
+              "high": 28.24409008026123,
+              "low": 26.36582326889038
+            },
+            "training_time_mean": 27.34997582435608,
+            "training_time_std": 0.769437771022938
+          },
+          "label": "a2c",
+          "per_seed": [
+            {
+              "mean_length": 189.78,
+              "mean_reward": -6.2862000000000045,
+              "seed": 11,
+              "success_rate": 0.05,
+              "training_time": 28.24409008026123
+            },
+            {
+              "mean_length": 191.0,
+              "mean_reward": -7.905000000000005,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 26.36582326889038
+            },
+            {
+              "mean_length": 98.35,
+              "mean_reward": -8.134000000000004,
+              "seed": 47,
+              "success_rate": 0.0,
+              "training_time": 27.440014123916626
+            }
+          ]
+        },
+        "dqn": {
+          "agent_type": "dqn",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 20.6,
+              "low": 18.63
+            },
+            "mean_length_mean": 19.64,
+            "mean_length_std": 0.8050258795011923,
+            "mean_reward_ci": {
+              "high": 10.5624,
+              "low": 6.3998
+            },
+            "mean_reward_mean": 8.961066666666667,
+            "mean_reward_std": 1.8299205252930768,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.9899999999999999,
+              "low": 0.7799999999999999
+            },
+            "success_rate_mean": 0.9066666666666666,
+            "success_rate_std": 0.0910433352249844,
+            "training_time_ci": {
+              "high": 22.5814950466156,
+              "low": 18.061841011047363
+            },
+            "training_time_mean": 19.898109356562298,
+            "training_time_std": 1.9399353935754955
+          },
+          "label": "dqn",
+          "per_seed": [
+            {
+              "mean_length": 19.69,
+              "mean_reward": 10.5624,
+              "seed": 11,
+              "success_rate": 0.99,
+              "training_time": 22.5814950466156
+            },
+            {
+              "mean_length": 20.6,
+              "mean_reward": 9.921000000000001,
+              "seed": 29,
+              "success_rate": 0.95,
+              "training_time": 19.050992012023926
+            },
+            {
+              "mean_length": 18.63,
+              "mean_reward": 6.3998,
+              "seed": 47,
+              "success_rate": 0.78,
+              "training_time": 18.061841011047363
+            }
+          ]
+        },
+        "ppo": {
+          "agent_type": "ppo",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 198.14,
+              "low": 17.81
+            },
+            "mean_length_mean": 136.28,
+            "mean_length_std": 83.79835439911693,
+            "mean_reward_ci": {
+              "high": 7.072599999999999,
+              "low": -7.140600000000004
+            },
+            "mean_reward_mean": -2.374533333333336,
+            "mean_reward_std": 6.680222172619379,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.82,
+              "low": 0.03
+            },
+            "success_rate_mean": 0.2933333333333333,
+            "success_rate_std": 0.372409571424915,
+            "training_time_ci": {
+              "high": 43.5292489528656,
+              "low": 8.6243257522583
+            },
+            "training_time_mean": 30.784818251927693,
+            "training_time_std": 15.728638016014424
+          },
+          "label": "ppo",
+          "per_seed": [
+            {
+              "mean_length": 192.89,
+              "mean_reward": -7.055600000000004,
+              "seed": 11,
+              "success_rate": 0.03,
+              "training_time": 43.5292489528656
+            },
+            {
+              "mean_length": 198.14,
+              "mean_reward": -7.140600000000004,
+              "seed": 29,
+              "success_rate": 0.03,
+              "training_time": 40.20088005065918
+            },
+            {
+              "mean_length": 17.81,
+              "mean_reward": 7.0725999999999996,
+              "seed": 47,
+              "success_rate": 0.82,
+              "training_time": 8.6243257522583
+            }
+          ]
+        },
+        "q_learning": {
+          "agent_type": "q_learning",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 18.97,
+              "low": 18.38
+            },
+            "mean_length_mean": 18.683333333333334,
+            "mean_length_std": 0.2411546299691456,
+            "mean_reward_ci": {
+              "high": 10.571200000000001,
+              "low": 10.354800000000003
+            },
+            "mean_reward_mean": 10.474333333333334,
+            "mean_reward_std": 0.08978705672620849,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 1.0,
+              "low": 0.9899999999999999
+            },
+            "success_rate_mean": 0.9966666666666667,
+            "success_rate_std": 0.004714045207910321,
+            "training_time_ci": {
+              "high": 0.21211791038513184,
+              "low": 0.15512919425964355
+            },
+            "training_time_mean": 0.1802387237548828,
+            "training_time_std": 0.023752889434088695
+          },
+          "label": "q learning",
+          "per_seed": [
+            {
+              "mean_length": 18.7,
+              "mean_reward": 10.496999999999998,
+              "seed": 11,
+              "success_rate": 1.0,
+              "training_time": 0.17346906661987305
+            },
+            {
+              "mean_length": 18.38,
+              "mean_reward": 10.354800000000003,
+              "seed": 29,
+              "success_rate": 0.99,
+              "training_time": 0.15512919425964355
+            },
+            {
+              "mean_length": 18.97,
+              "mean_reward": 10.571200000000001,
+              "seed": 47,
+              "success_rate": 1.0,
+              "training_time": 0.21211791038513184
+            }
+          ]
+        },
+        "reinforce": {
+          "agent_type": "reinforce",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 200.0,
+              "low": 122.07
+            },
+            "mean_length_mean": 168.77333333333334,
+            "mean_length_std": 33.644381733392315,
+            "mean_reward_ci": {
+              "high": 3.8921999999999985,
+              "low": -8.000000000000004
+            },
+            "mean_reward_mean": -3.147600000000003,
+            "mean_reward_std": 5.095399511978102,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.83,
+              "low": 0.0
+            },
+            "success_rate_mean": 0.34,
+            "success_rate_std": 0.3550586805961328,
+            "training_time_ci": {
+              "high": 37.849891901016235,
+              "low": 33.06511092185974
+            },
+            "training_time_mean": 34.75609596570333,
+            "training_time_std": 2.190805187222749
+          },
+          "label": "reinforce",
+          "per_seed": [
+            {
+              "mean_length": 184.25,
+              "mean_reward": -5.335000000000005,
+              "seed": 11,
+              "success_rate": 0.19,
+              "training_time": 33.06511092185974
+            },
+            {
+              "mean_length": 200.0,
+              "mean_reward": -8.000000000000004,
+              "seed": 29,
+              "success_rate": 0.0,
+              "training_time": 37.849891901016235
+            },
+            {
+              "mean_length": 122.07,
+              "mean_reward": 3.8921999999999985,
+              "seed": 47,
+              "success_rate": 0.83,
+              "training_time": 33.35328507423401
+            }
+          ]
+        },
+        "value_iteration": {
+          "agent_type": "value_iteration",
+          "aggregate": {
+            "mean_length_ci": {
+              "high": 17.47,
+              "low": 17.25
+            },
+            "mean_length_mean": 17.37,
+            "mean_length_std": 0.09092121131323866,
+            "mean_reward_ci": {
+              "high": 8.691200000000002,
+              "low": 8.5244
+            },
+            "mean_reward_mean": 8.6352,
+            "mean_reward_std": 0.0783489629797361,
+            "n_runs": 3,
+            "success_rate_ci": {
+              "high": 0.94,
+              "low": 0.93
+            },
+            "success_rate_mean": 0.9366666666666666,
+            "success_rate_std": 0.004714045207910269,
+            "training_time_ci": {
+              "high": 0.0021381378173828125,
+              "low": 0.0018007755279541016
+            },
+            "training_time_mean": 0.0019523302714029949,
+            "training_time_std": 0.00013984102746347895
+          },
+          "label": "value iteration",
+          "per_seed": [
+            {
+              "mean_length": 17.25,
+              "mean_reward": 8.69,
+              "seed": 11,
+              "success_rate": 0.94,
+              "training_time": 0.0019180774688720703
+            },
+            {
+              "mean_length": 17.47,
+              "mean_reward": 8.691200000000002,
+              "seed": 29,
+              "success_rate": 0.94,
+              "training_time": 0.0018007755279541016
+            },
+            {
+              "mean_length": 17.39,
+              "mean_reward": 8.5244,
+              "seed": 47,
+              "success_rate": 0.93,
+              "training_time": 0.0021381378173828125
+            }
+          ]
+        }
+      },
+      "config_path": "configs/medium_stochastic.yaml",
+      "environment": {
+        "goal_pos": [
+          7,
+          7
+        ],
+        "goal_reward": 10.0,
+        "grid_size": [
+          8,
+          8
+        ],
+        "max_steps": 200,
+        "pit_reward": -5.0,
+        "pits": [
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "preset": "medium",
+        "reward_positions": {
+          "0,7": 1.0,
+          "3,4": 0.5,
+          "4,7": 0.5,
+          "6,1": 0.5
+        },
+        "slip_prob": 0.2,
+        "start_pos": [
+          0,
+          0
+        ],
+        "step_reward": -0.04,
+        "stochastic": true,
+        "walls": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "train_environment": {
+    "goal_pos": [
+      7,
+      7
+    ],
+    "goal_reward": 10.0,
+    "grid_size": [
+      8,
+      8
+    ],
+    "max_steps": 200,
+    "pit_reward": -5.0,
+    "pits": [
+      [
+        4,
+        3
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "preset": "medium",
+    "reward_positions": {
+      "0,7": 1.0,
+      "3,4": 0.5,
+      "4,7": 0.5,
+      "6,1": 0.5
+    },
+    "slip_prob": 0.1,
+    "start_pos": [
+      0,
+      0
+    ],
+    "step_reward": -0.04,
+    "stochastic": false,
+    "walls": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  }
+}

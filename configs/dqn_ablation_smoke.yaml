@@ -1,0 +1,78 @@
+name: dqn_ablation_smoke
+environment:
+  preset: small
+  stochastic: false
+  slip_prob: 0.1
+evaluation_episodes: 5
+seeds: [7]
+output_root: outputs
+analysis:
+  plot_training_curves: true
+  plot_summary: true
+  plot_state_visits: true
+  plot_sample_efficiency: true
+  plot_failure_comparison: false
+  moving_average_window: 5
+  bootstrap_samples: 100
+  ci_level: 0.95
+  failure_trace_episodes: 4
+algorithms:
+  dqn_position_only:
+    enabled: true
+    agent: dqn
+    label: DQN position-only
+    observation_mode: position_only
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 64
+    batch_size: 16
+    replay_capacity: 256
+    min_replay_size: 32
+    epsilon: 1.0
+    epsilon_min: 0.1
+    epsilon_decay: 0.92
+    target_update_interval: 10
+    double_dqn: true
+    dueling: true
+    n_episodes: 20
+    max_steps: 50
+  dqn_reward_aware:
+    enabled: true
+    agent: dqn
+    label: DQN reward-aware
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 64
+    batch_size: 16
+    replay_capacity: 256
+    min_replay_size: 32
+    epsilon: 1.0
+    epsilon_min: 0.1
+    epsilon_decay: 0.92
+    target_update_interval: 10
+    double_dqn: true
+    dueling: true
+    n_episodes: 20
+    max_steps: 50
+  dqn_prioritized_nstep:
+    enabled: true
+    agent: dqn
+    label: DQN prioritized n-step
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 64
+    batch_size: 16
+    replay_capacity: 256
+    min_replay_size: 32
+    epsilon: 1.0
+    epsilon_min: 0.1
+    epsilon_decay: 0.92
+    target_update_interval: 10
+    double_dqn: true
+    dueling: true
+    prioritized_replay: true
+    n_step: 3
+    n_episodes: 20
+    max_steps: 50

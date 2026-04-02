@@ -1,0 +1,83 @@
+name: medium_stochastic
+environment:
+  preset: medium
+  stochastic: true
+  slip_prob: 0.2
+evaluation_episodes: 100
+seeds: [11, 29, 47]
+output_root: outputs
+analysis:
+  plot_training_curves: true
+  plot_summary: true
+  plot_state_visits: true
+  moving_average_window: 50
+algorithms:
+  value_iteration:
+    enabled: true
+    gamma: 0.99
+    theta: 1.0e-6
+    max_iterations: 1000
+  q_learning:
+    enabled: true
+    alpha: 0.1
+    gamma: 0.99
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.997
+    n_episodes: 1200
+    max_steps: 200
+  dqn:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 8000
+    min_replay_size: 256
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.994
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: true
+    dueling: true
+    max_grad_norm: 1.0
+    n_episodes: 900
+    max_steps: 200
+  reinforce:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 64
+    use_baseline: true
+    baseline_lr: 0.001
+    entropy_coef: 0.02
+    n_episodes: 1500
+    max_steps: 200
+  a2c:
+    enabled: true
+    lr: 0.0007
+    gamma: 0.99
+    hidden_size: 64
+    rollout_length: 32
+    entropy_coef: 0.015
+    value_coef: 0.5
+    max_grad_norm: 0.5
+    normalize_advantages: true
+    n_episodes: 1200
+    max_steps: 200
+  ppo:
+    enabled: true
+    lr: 0.0003
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_epsilon: 0.2
+    n_epochs: 10
+    batch_size: 64
+    hidden_size: 64
+    entropy_coef: 0.01
+    value_coef: 0.5
+    max_grad_norm: 0.5
+    rollout_length: 128
+    n_episodes: 1000
+    max_steps: 200

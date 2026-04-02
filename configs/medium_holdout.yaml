@@ -1,0 +1,9 @@
+name: medium_holdout
+environment:
+  preset: medium_holdout
+  stochastic: false
+  slip_prob: 0.1
+evaluation_episodes: 100
+seeds: [11, 29, 47]
+output_root: outputs
+algorithms: {}

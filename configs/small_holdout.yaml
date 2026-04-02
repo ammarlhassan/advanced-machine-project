@@ -1,0 +1,9 @@
+name: small_holdout
+environment:
+  preset: small_holdout
+  stochastic: false
+  slip_prob: 0.1
+evaluation_episodes: 5
+seeds: [7]
+output_root: outputs
+algorithms: {}

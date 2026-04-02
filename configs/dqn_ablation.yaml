@@ -1,0 +1,141 @@
+name: dqn_ablation
+environment:
+  preset: medium
+  stochastic: false
+  slip_prob: 0.1
+evaluation_episodes: 100
+seeds: [11, 29, 47]
+output_root: outputs
+analysis:
+  plot_training_curves: true
+  plot_summary: true
+  plot_state_visits: true
+  plot_sample_efficiency: true
+  plot_failure_comparison: false
+  moving_average_window: 50
+  bootstrap_samples: 1000
+  ci_level: 0.95
+  failure_trace_episodes: 6
+algorithms:
+  dqn_position_only:
+    enabled: true
+    agent: dqn
+    label: DQN position-only
+    observation_mode: position_only
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: true
+    dueling: true
+    n_episodes: 600
+    max_steps: 200
+  dqn_reward_aware:
+    enabled: true
+    agent: dqn
+    label: DQN reward-aware
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: true
+    dueling: true
+    n_episodes: 600
+    max_steps: 200
+  dqn_vanilla:
+    enabled: true
+    agent: dqn
+    label: DQN vanilla
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: false
+    dueling: false
+    n_episodes: 600
+    max_steps: 200
+  dqn_double:
+    enabled: true
+    agent: dqn
+    label: DQN + Double
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: true
+    dueling: false
+    n_episodes: 600
+    max_steps: 200
+  dqn_dueling:
+    enabled: true
+    agent: dqn
+    label: DQN + Dueling
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: false
+    dueling: true
+    n_episodes: 600
+    max_steps: 200
+  dqn_prioritized_nstep:
+    enabled: true
+    agent: dqn
+    label: DQN + prioritized replay + n-step
+    observation_mode: reward_aware
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 128
+    batch_size: 64
+    replay_capacity: 5000
+    min_replay_size: 128
+    epsilon: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.992
+    target_update_interval: 50
+    train_frequency: 1
+    double_dqn: true
+    dueling: true
+    prioritized_replay: true
+    n_step: 3
+    n_episodes: 600
+    max_steps: 200

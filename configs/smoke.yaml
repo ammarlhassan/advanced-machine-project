@@ -1,0 +1,83 @@
+name: smoke
+environment:
+  preset: small
+  stochastic: false
+  slip_prob: 0.1
+evaluation_episodes: 5
+seeds: [7]
+output_root: outputs
+analysis:
+  plot_training_curves: true
+  plot_summary: true
+  plot_state_visits: true
+  moving_average_window: 5
+algorithms:
+  value_iteration:
+    enabled: true
+    gamma: 0.99
+    theta: 1.0e-6
+    max_iterations: 500
+  q_learning:
+    enabled: true
+    alpha: 0.1
+    gamma: 0.99
+    epsilon: 1.0
+    epsilon_min: 0.1
+    epsilon_decay: 0.95
+    n_episodes: 20
+    max_steps: 50
+  dqn:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 64
+    batch_size: 16
+    replay_capacity: 512
+    min_replay_size: 32
+    epsilon: 1.0
+    epsilon_min: 0.1
+    epsilon_decay: 0.92
+    target_update_interval: 20
+    train_frequency: 1
+    double_dqn: true
+    dueling: true
+    max_grad_norm: 1.0
+    n_episodes: 25
+    max_steps: 50
+  reinforce:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 32
+    use_baseline: true
+    baseline_lr: 0.001
+    entropy_coef: 0.01
+    n_episodes: 15
+    max_steps: 50
+  a2c:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    hidden_size: 32
+    rollout_length: 16
+    entropy_coef: 0.01
+    value_coef: 0.5
+    max_grad_norm: 0.5
+    normalize_advantages: true
+    n_episodes: 20
+    max_steps: 50
+  ppo:
+    enabled: true
+    lr: 0.001
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_epsilon: 0.2
+    n_epochs: 4
+    batch_size: 16
+    hidden_size: 32
+    entropy_coef: 0.01
+    value_coef: 0.5
+    max_grad_norm: 0.5
+    rollout_length: 16
+    n_episodes: 15
+    max_steps: 50

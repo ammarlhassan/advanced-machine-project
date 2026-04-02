@@ -6,9 +6,15 @@ __pycache__/
 .Python
 venv/
 env/
+.venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
 
-# Results (optional - keep or remove based on preference)
-# results/
+# Generated outputs
+outputs/
 
 # LaTeX temporary files
 *.aux

@@ -1,0 +1,9 @@
+name: small_stochastic
+environment:
+  preset: small
+  stochastic: true
+  slip_prob: 0.2
+evaluation_episodes: 5
+seeds: [7]
+output_root: outputs
+algorithms: {}
